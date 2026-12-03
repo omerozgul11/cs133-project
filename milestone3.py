@@ -138,5 +138,7 @@ WHAT INTERACTION ADDS:
 - Hover lets you check single neighborhoods without adding labels.
 
 REVISION PLAN:
-[TO DO: fill in after peer feedback]
+- We can rename the hover text since now it only shows raw column names.
+- We can add a instructions section for ease of use. 
+- We can add a income filter to the map so that user cna see where high and low income neighborhoods are.
 """

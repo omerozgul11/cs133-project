@@ -33,9 +33,9 @@ sns.set_theme(style="whitegrid", font_scale=1.1)
 capped = df_clean['value_capped'] == 1
 n_capped = capped.sum()
 
-# ---------------------------------------------------------------
+
 # Chart 1: Distribution of median house value (histogram)
-# ---------------------------------------------------------------
+
 fig, ax = plt.subplots(figsize=(10, 6))
 ax.hist(df_clean['median_house_value'] / 1000, bins=50, color=colors[0], edgecolor='white')
 ax.axvline(df_clean['median_house_value'].median() / 1000, color='black', linestyle='--', linewidth=2,
@@ -53,9 +53,9 @@ plt.tight_layout()
 plt.savefig('figures/chart1_value_distribution.png', dpi=200)
 plt.close()
 
-# ---------------------------------------------------------------
+
 # Chart 2: Median income vs. median house value (scatter + trend line)
-# ---------------------------------------------------------------
+
 r = df_clean['median_income'].corr(df_clean['median_house_value'])
 slope, intercept = np.polyfit(df_clean['income_usd'] / 1000, df_clean['median_house_value'] / 1000, 1)
 x_line = np.linspace(0, 150, 100)
@@ -77,10 +77,8 @@ plt.tight_layout()
 plt.savefig('figures/chart2_income_vs_value.png', dpi=200)
 plt.close()
 
-# ---------------------------------------------------------------
-# Chart 3: House value by ocean proximity (box plot)
-# ISLAND excluded (only 5 rows)
-# ---------------------------------------------------------------
+# Chart 3: House value by ocean proximity (box plot) with ISLAND excluded (only 5 rows)
+
 no_island = df_clean[df_clean['ocean_proximity'] != 'ISLAND']
 order = (no_island.groupby('ocean_proximity')['median_house_value']
          .median().sort_values().index.tolist())
@@ -103,9 +101,8 @@ plt.tight_layout()
 plt.savefig('figures/chart3_value_by_location.png', dpi=200)
 plt.close()
 
-# ---------------------------------------------------------------
 # Chart 4: Geographic map of house values (longitude/latitude scatter)
-# ---------------------------------------------------------------
+
 fig, ax = plt.subplots(figsize=(9, 9))
 # sort so expensive points are drawn on top
 map_df = df_clean.sort_values('median_house_value')
@@ -127,16 +124,15 @@ plt.tight_layout()
 plt.savefig('figures/chart4_geographic_map.png', dpi=200, bbox_inches='tight')
 plt.close()
 
-# ---------------------------------------------------------------
 # Chart 5: Correlation matrix (heatmap)
-# ---------------------------------------------------------------
+
 corr_cols = ['median_house_value', 'income_usd', 'housing_median_age', 'rooms_per_household',
              'bedrooms_per_room', 'population_per_household', 'latitude', 'longitude']
 labels = ['House value', 'Income', 'House age', 'Rooms/household',
           'Bedrooms/room', 'People/household', 'Latitude', 'Longitude']
 # Spearman because several columns are heavily skewed
 corr = df_clean[corr_cols].corr(method='spearman')
-# lower triangle only, without the diagonal (always 1.00)
+# lower triangle only, without the diagonal
 plot_corr = corr.iloc[1:, :-1]
 mask = np.triu(np.ones_like(plot_corr, dtype=bool), k=1)
 

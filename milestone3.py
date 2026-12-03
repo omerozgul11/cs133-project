@@ -137,12 +137,6 @@ WHAT INTERACTION ADDS:
   is the data cap, not real house values.
 - Hover lets you check single neighborhoods without adding labels.
 
-PEER USABILITY FEEDBACK:
-[TO DO: have 2-3 classmates try dashboard.html and write what they said]
-1.
-2.
-3.
-
 REVISION PLAN:
 [TO DO: fill in after peer feedback]
 """
